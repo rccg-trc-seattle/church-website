@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plan your visit — RCCG The Rock Center Seattle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
+<style>
+.vhero{background:var(--violet-800);color:#fff;padding:150px 0 0;overflow:hidden}
+.vhero .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:end}
+.vhero h1{font-size:clamp(46px,7vw,96px);font-weight:700}
+.vhero h1 em{font-style:normal;color:var(--gold)}
+.vhero p{color:var(--violet-200);font-size:20px;max-width:40ch;margin:20px 0 24px}
+.vhero .visit-details{color:#fff;font-size:16px;margin:0 0 56px}
+.vhero img{border-radius:var(--r) var(--r) 0 0;aspect-ratio:4/3;object-fit:cover;width:100%}
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:0 64px}
+details{border-top:1px solid var(--line);padding:22px 0}
+summary{font:600 22px/1.25 var(--display);cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;letter-spacing:-.01em}
+summary::after{content:"+";color:var(--violet-500);font-size:28px;line-height:1;transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--ink-2);margin-top:12px;max-width:52ch}
+.rsvp{background:var(--white);border-radius:20px;box-shadow:0 40px 80px -40px rgba(38,17,74,.35),0 0 0 1px var(--line);display:grid;grid-template-columns:1fr 1.2fr;overflow:hidden}
+.rsvp aside{background:var(--gold);padding:clamp(28px,4vw,56px);color:var(--violet-900)}
+.rsvp aside h2{font-size:clamp(34px,4vw,56px);margin-bottom:16px}
+.rsvp-content{padding:clamp(28px,4vw,56px);align-self:center}
+.rsvp-content h3{font-size:28px;margin-bottom:12px}
+.rsvp-content p{color:var(--ink-2);margin-bottom:24px}
+@media(max-width:900px){.vhero{padding-top:130px}.vhero .wrap,.faq,.rsvp{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a href="home.html"><img src="img/logo.svg" alt="RCCG The Rock Center Seattle, home"></a>
+  <ul id="site-nav"><li><a href="visit.html" aria-current="page" style="color:var(--gold)">I'm new</a></li><li><a href="home.html#watch">Messages</a></li><li><a href="home.html#week">Gatherings</a></li><li><a href="home.html#people">Get involved</a></li><li><a href="mailto:rccgtherockcenterseattle@gmail.com">Contact</a></li><li class="mobile-give"><a href="home.html#give">Give</a></li></ul>
+  <a class="btn btn-gold" href="home.html#give">Give</a><button class="burger" type="button" aria-expanded="false" aria-controls="site-nav">Menu ☰</button>
+</div></header>
+
+<main>
+<section class="vhero"><div class="wrap">
+  <div><h1>New here?<br><em>Good.</em> We were too, once.</h1>
+  <p>Everything you need to know before your first Sunday: when we meet, where to find us, and what to expect.</p>
+  <p class="visit-details"><strong>Sunday service · 10:30 AM–12:45 PM</strong><br>3317 3rd Ave S, Suite 215, Seattle, WA 98134<br>Free parking</p></div>
+  <img src="img/h2.jpg" alt="The congregation seated during a Sunday service">
+</div></section>
+
+<section class="s"><div class="wrap">
+  <div class="s-head"><h2>Questions people actually ask</h2><p>Have another question? <a href="mailto:rccgtherockcenterseattle@gmail.com">Email us</a>.</p></div>
+  <div class="faq">
+    <div>
+      <details open><summary>Where do I go?</summary><p>3317 3rd Ave S, Suite 215, Seattle, WA 98134. <a href="https://www.google.com/maps/search/?api=1&amp;query=3317%203rd%20Ave%20S%2C%20Suite%20215%2C%20Seattle%2C%20WA%2098134" target="_blank" rel="noopener noreferrer">Get directions ↗</a></p></details>
+      <details><summary>Is there parking?</summary><p>Yes, free parking is available.</p></details>
+      <details><summary>When is Sunday service?</summary><p>We meet on Sundays from 10:30 AM to 12:45 PM.</p></details>
+      <details><summary>What happens when I arrive?</summary><p>We'll welcome you at the door and help you find your way.</p></details>
+    </div>
+    <div>
+      <details open><summary>What is a Sunday like?</summary><p>We'll gather for praise and worship, hear the Word, and have time to fellowship with the brethren after service.</p></details>
+      <details><summary>Can I bring my children?</summary><p>Families are welcome. For questions about visiting with children, <a href="mailto:rccgtherockcenterseattle@gmail.com?subject=Visiting%20with%20children">email us</a>.</p></details>
+      <details><summary>Can I watch online?</summary><p>Yes. Visit <a href="https://www.youtube.com/@TRCSeattle" target="_blank" rel="noopener noreferrer">our YouTube channel ↗</a> for services and messages.</p></details>
+      <details><summary>How can I let you know I'm coming?</summary><p>You can share your details through our <a href="https://docs.google.com/forms/d/e/1FAIpQLSfZ3IQmCikO8iALe-zqxbDOXdyJHmzTjlB9XcqEgp2MS7OFvA/viewform" target="_blank" rel="noopener noreferrer">Plan Your Visit form ↗</a>.</p></details>
+    </div>
+  </div>
+</div></section>
+
+<section class="s" style="padding-top:0"><div class="wrap">
+  <div class="rsvp">
+    <aside><h2>Let us know you're coming.</h2><p>We'd love to welcome you to The Rock Center.</p></aside>
+    <div class="rsvp-content">
+      <h3>Plan your visit</h3>
+      <p>If you'd like to share your details before Sunday, use our Plan Your Visit form.</p>
+      <a class="btn btn-dark" href="https://docs.google.com/forms/d/e/1FAIpQLSfZ3IQmCikO8iALe-zqxbDOXdyJHmzTjlB9XcqEgp2MS7OFvA/viewform" target="_blank" rel="noopener noreferrer">Open the visit form ↗</a>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer style="padding-bottom:120px"><div class="wrap"><p>© <span id="yr"></span> RCCG The Rock Center Seattle · 3317 3rd Ave S, Suite 215, Seattle, WA 98134</p></div></footer>
+<nav class="dock" aria-label="Quick actions">
+  <a href="visit.html" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Visit</a>
+  <a href="home.html#watch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>Watch</a>
+  <a href="home.html#pray"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21C7 17 3 13.5 3 9a4.5 4.5 0 0 1 9-1 4.5 4.5 0 0 1 9 1c0 4.5-4 8-9 12z"/></svg>Pray</a>
+  <a href="home.html#give"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16v8H4zM2 8h20v4H2zM12 8v12"/></svg>Give</a>
+</nav>
+</body>
+</html>

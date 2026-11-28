@@ -1,0 +1,101 @@
+const menuButton = document.querySelector(".burger");
+const menu = document.getElementById("site-nav");
+
+function closeMenu() {
+  menuButton.setAttribute("aria-expanded", "false");
+  menu.classList.remove("is-open");
+}
+
+if (menuButton && menu) {
+  menuButton.addEventListener("click", () => {
+    const expanded = menuButton.getAttribute("aria-expanded") === "true";
+    menuButton.setAttribute("aria-expanded", String(!expanded));
+    menu.classList.toggle("is-open", !expanded);
+  });
+  menu.addEventListener("click", event => {
+    if (event.target.closest("a")) closeMenu();
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") {
+      closeMenu();
+      menuButton.focus();
+    }
+  });
+}
+
+const year = document.getElementById("yr");
+if (year) year.textContent = new Date().getFullYear();
+
+document.querySelectorAll("[data-copy]").forEach(button => {
+  button.addEventListener("click", async () => {
+    const status = document.querySelector(".copy-status");
+    try {
+      await navigator.clipboard.writeText(button.dataset.copy);
+      status.textContent = "Zelle email copied.";
+    } catch (error) {
+      console.error("Could not copy giving email:", error);
+      status.textContent = "Copy didn't work. Select the Zelle email above and copy it manually.";
+    }
+  });
+});
+
+const prayerForm = document.querySelector("form#pray");
+if (prayerForm) {
+  prayerForm.addEventListener("submit", event => {
+    event.preventDefault();
+    const name = prayerForm.elements.name.value.trim();
+    const request = prayerForm.elements.request.value.trim();
+    if (!request) {
+      prayerForm.elements.request.setCustomValidity("Please enter a prayer request.");
+      prayerForm.elements.request.reportValidity();
+      return;
+    }
+    const body = [
+      name ? `First name: ${name}` : "",
+      request,
+      document.getElementById("pastor-contact").checked ? "I'd like a pastor to reach out by email." : ""
+    ].filter(Boolean).join("\n\n");
+    window.location.href = `mailto:rccgtherockcenterseattle@gmail.com?subject=Prayer%20request&body=${encodeURIComponent(body)}`;
+    prayerForm.querySelector(".form-status").textContent = "Your request has not been sent by this website. Review and send it in your email app, or use the direct email link below.";
+  });
+  prayerForm.elements.request.addEventListener("input", () => {
+    prayerForm.elements.request.setCustomValidity("");
+  });
+}
+
+document.querySelectorAll(".calendar-link").forEach(button => {
+  button.addEventListener("click", () => {
+    const parts = new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/Los_Angeles", year: "numeric", month: "2-digit", day: "2-digit",
+      hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23"
+    }).formatToParts(new Date());
+    const part = type => parts.find(item => item.type === type).value;
+    const date = new Date(Date.UTC(Number(part("year")), Number(part("month")) - 1, Number(part("day"))));
+    const day = Number(button.dataset.day);
+    let daysAhead = (day - date.getUTCDay() + 7) % 7;
+    if (daysAhead === 0 && button.dataset.time <= part("hour") + part("minute") + part("second")) daysAhead = 7;
+    date.setUTCDate(date.getUTCDate() + daysAhead);
+    const stamp = date.toISOString().slice(0, 10).replaceAll("-", "");
+    const escape = text => text.replaceAll("\\", "\\\\").replaceAll("\n", "\\n").replaceAll(",", "\\,").replaceAll(";", "\\;");
+    const lines = [
+      "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//TRC Seattle//Gatherings//EN",
+      "BEGIN:VTIMEZONE", "TZID:America/Los_Angeles",
+      "BEGIN:DAYLIGHT", "DTSTART:20070311T020000", "RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU",
+      "TZOFFSETFROM:-0800", "TZOFFSETTO:-0700", "END:DAYLIGHT",
+      "BEGIN:STANDARD", "DTSTART:20071104T020000", "RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU",
+      "TZOFFSETFROM:-0700", "TZOFFSETTO:-0800", "END:STANDARD", "END:VTIMEZONE",
+      "BEGIN:VEVENT", `UID:trc-${day}-${stamp}@rccgtrcseattle.org`,
+      `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "")}`,
+      `DTSTART;TZID=America/Los_Angeles:${stamp}T${button.dataset.time}`,
+      ...(button.dataset.end ? [`DTEND;TZID=America/Los_Angeles:${stamp}T${button.dataset.end}`] : []),
+      `SUMMARY:${escape(button.dataset.name)}`, `LOCATION:${escape(button.dataset.location)}`,
+      "END:VEVENT", "END:VCALENDAR"
+    ];
+    const url = URL.createObjectURL(new Blob([lines.join("\r\n") + "\r\n"], { type: "text/calendar;charset=utf-8" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `trc-${day}-${stamp}.ics`;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+});

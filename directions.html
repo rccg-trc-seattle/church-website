@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RCCG The Rock Center Seattle</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:17px/1.5 Arial,Helvetica,sans-serif;background:var(--paper);color:var(--ink)}
+body[data-world="door"]{--ink:#111113;--paper:#f4f3ee;--accent:#d9ff37;--dark:#09090b;--muted:#d0d0cc;--line:#d5d4ce}
+body[data-world="route"]{--ink:#102447;--paper:#f5f8f6;--accent:#ff765e;--dark:#102447;--muted:#d6e1ea;--line:#cbd7dc}
+a{color:inherit}
+button,a{font:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.top{display:flex;align-items:center;gap:26px;justify-content:space-between;padding:18px clamp(18px,5vw,76px);background:var(--dark);color:white;min-height:82px}
+.brand{display:flex;align-items:center;gap:12px;color:white;text-decoration:none;font-size:clamp(12px,1.1vw,16px);font-weight:800;letter-spacing:.02em;white-space:nowrap}
+.brand img{height:44px;width:auto}
+.top nav{display:flex;align-items:center;gap:24px}
+.top nav a{text-decoration:none;font-size:15px}
+.top .visit-link{background:var(--accent);color:var(--dark);font-weight:800;padding:12px 18px;text-decoration:none}
+.menu{display:none;background:none;border:0;color:white}
+.hero{min-height:650px;position:relative;display:grid;align-items:end;background:var(--dark);color:white;overflow:hidden}
+.hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.8),rgba(0,0,0,.35) 58%,rgba(0,0,0,.12))}
+.hero-copy{position:relative;z-index:1;width:min(760px,100%);padding:clamp(36px,7vw,100px)}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:clamp(48px,8vw,112px);line-height:.96;letter-spacing:-.055em;max-width:9ch;margin-bottom:24px}
+.lede{font-size:clamp(18px,2vw,24px);max-width:34ch;color:#f0f0eb;margin:0 0 30px}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.button{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:14px 20px;background:var(--accent);color:var(--dark);font-weight:800;text-decoration:none;border:0}
+.button:disabled{opacity:.55;cursor:not-allowed}
+.button.secondary{color:white;background:transparent;box-shadow:inset 0 0 0 1px #ffffffb0}
+.info-band{display:grid;grid-template-columns:1fr 1fr 1fr;background:var(--paper);color:var(--ink);padding:28px clamp(18px,5vw,76px);gap:24px}
+.info-band div{padding:4px 20px 4px 0;border-right:1px solid var(--line)}
+.info-band div:last-child{border:0}
+.info-band strong{display:block;font-size:18px;line-height:1.3}
+.section{padding:clamp(58px,8vw,112px) clamp(18px,7vw,100px)}
+.section h2{font-size:clamp(34px,5vw,64px);line-height:1;letter-spacing:-.045em;max-width:14ch;margin-bottom:18px}
+.section-intro{max-width:54ch;color:#5a5d62;font-size:18px}
+.home-split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,7vw,100px);align-items:center}
+.home-split img{width:100%;height:420px;object-fit:cover}
+.next-list{list-style:none;padding:0;margin:30px 0 0;border-top:1px solid var(--line)}
+.next-list li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 18px;padding:16px 0;border-bottom:1px solid var(--line)}
+.next-list li>*{min-width:0;overflow-wrap:anywhere}
+.route-hero{min-height:650px;display:grid;grid-template-columns:1.05fr .95fr;background:var(--dark);color:white}
+.route-copy{padding:clamp(32px,7vw,100px);align-self:center}
+.route-copy h1{max-width:10ch;font-size:clamp(48px,7.2vw,100px)}
+.route-copy .lede{max-width:38ch}
+.route-map{position:relative;min-height:520px;overflow:hidden;background:#dce7e5;color:var(--ink)}
+.route-map img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5;filter:saturate(.6)}
+.route-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(245,248,246,.18),rgba(245,248,246,.78))}
+.route-line{position:absolute;left:15%;top:12%;height:76%;width:70%;display:flex;flex-direction:column;justify-content:space-between;padding-left:28px}
+.route-line::before{content:"";position:absolute;left:-6px;top:0;bottom:0;width:6px;background:var(--accent)}
+.stop{position:relative;background:var(--paper);color:var(--ink);padding:14px 18px;width:min(260px,100%);box-shadow:0 8px 18px #10244724}
+.stop::before{content:"";position:absolute;left:-42px;top:17px;width:22px;height:22px;border-radius:50%;background:var(--accent);border:4px solid var(--paper)}
+.stop b{display:block}
+.route-facts{background:#e5efed;display:grid;grid-template-columns:1fr 1fr;gap:0}
+.route-facts article{min-width:0;overflow-wrap:anywhere;padding:clamp(28px,5vw,64px);border-bottom:1px solid #bfd0cd}
+.route-facts article:nth-child(odd){border-right:1px solid #bfd0cd}
+.route-facts h2{font-size:clamp(28px,4vw,48px);margin-bottom:14px}
+.visit-view{display:none}
+body[data-view="visit"] .home-view{display:none}
+body[data-view="visit"] .visit-view{display:block}
+.visit-hero{padding:clamp(60px,10vw,130px) clamp(18px,7vw,100px) 58px;background:var(--dark);color:white}
+.visit-hero h1{max-width:11ch}
+.visit-content{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,7vw,90px);padding:clamp(48px,7vw,100px) clamp(18px,7vw,100px)}
+.questions{list-style:none;margin:0;padding:0}
+.questions li{border-top:1px solid var(--line);padding:20px 0}
+.questions h2{font-size:22px;letter-spacing:-.02em;margin-bottom:7px}
+.questions p{color:#50565c;margin:0}
+.visit-form{background:#e5efed;padding:clamp(24px,4vw,48px)}
+.visit-form h2{font-size:clamp(30px,4vw,46px);margin-bottom:10px}
+.visit-form p{color:#50565c}
+.fine{font-size:13px;color:#525c5f}
+.bottom-actions{display:none}
+footer{background:var(--dark);color:#d8d8d3;padding:38px clamp(18px,5vw,76px);font-size:14px}
+footer a{color:white}
+body[data-world="route"] .top nav a{color:white}
+body[data-world="route"] .hero{display:none}
+body[data-world="route"] .route-hero{display:grid}
+body[data-world="door"] .route-hero{display:none}
+body[data-world="door"] .route-facts{display:none}
+body[data-world="route"] .door-content{display:none}
+body[data-view="visit"] .route-hero{display:none}
+body[data-world="door"] .hero{display:grid}
+body[data-world="door"] .top nav a{color:white}
+body[data-world="door"] .bottom-actions{display:none}
+@media(max-width:900px){
+  .top{min-height:68px}
+  .top nav{display:none;position:absolute;left:0;right:0;top:68px;background:var(--dark);padding:14px 22px;align-items:flex-start;flex-direction:column;z-index:10}
+  .top nav.is-open{display:flex}
+  .menu{display:block}
+  .brand img{height:38px}
+  .hero{min-height:620px}
+  .hero-shade{background:linear-gradient(0deg,rgba(0,0,0,.84),rgba(0,0,0,.10) 90%)}
+  .hero-copy{padding:30px 22px 44px}
+  h1{font-size:clamp(48px,14vw,76px);max-width:9ch}
+  .info-band{grid-template-columns:1fr;gap:0;padding-top:8px;padding-bottom:8px}
+  .info-band div{border-right:0;border-bottom:1px solid var(--line);padding:15px 0}
+  .info-band div:last-child{border-bottom:0}
+  .home-split,.visit-content{grid-template-columns:1fr}
+  .home-split img{height:300px}
+  .route-hero{grid-template-columns:1fr}
+  .route-copy{padding:58px 22px 34px}
+  .route-copy h1{font-size:clamp(48px,14vw,76px)}
+  .route-map{min-height:410px}
+  .route-facts{grid-template-columns:1fr}
+  .route-facts article:nth-child(odd){border-right:0}
+  .route-facts article:last-child{border-bottom:0}
+  .visit-hero{padding:78px 22px 40px}
+  .visit-content{padding:38px 22px}
+  body[data-view="visit"] .bottom-actions{position:fixed;left:12px;right:12px;bottom:12px;z-index:5;display:flex;gap:8px;padding:8px;background:var(--dark);box-shadow:0 12px 32px #0005}
+  .bottom-actions a{flex:1;text-align:center;padding:11px 6px;background:var(--accent);color:var(--dark);text-decoration:none;font-size:14px;font-weight:800}
+  footer{padding-bottom:90px}
+}
+@media(max-width:520px){
+  .top{gap:10px;padding:12px 14px}
+  .brand{gap:0}
+  .brand img{height:34px}
+  .brand-name{display:none}
+  .top .visit-link{white-space:nowrap;padding:10px 11px;font-size:13px}
+  .menu{white-space:nowrap;font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body data-world="door" data-view="home">
+<header class="top">
+  <a class="brand" href="?world=door&view=home" aria-label="RCCG The Rock Center Seattle home"><img src="img/logo-w.svg" alt=""> <span class="brand-name">THE ROCK CENTER · SEATTLE</span></a>
+  <nav id="main-menu" aria-label="Main navigation"><a href="?world=door&view=visit">I'm new</a><a data-section="gatherings" href="?world=door&view=home#door-gatherings">Gatherings</a><a data-section="watch" href="?world=door&view=home#door-watch">Messages</a><a data-section="give" href="?world=door&view=home#door-give">Give</a></nav>
+  <a class="visit-link" href="?world=door&view=visit">Plan a visit</a>
+  <button class="menu" id="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu">Menu ☰</button>
+</header>
+
+<main>
+  <div class="home-view">
+    <div class="door-content">
+    <section class="hero">
+      <img class="hero-photo" src="img/worship.jpg" alt="The Rock Center worship team leading songs">
+      <div class="hero-shade"></div>
+      <div class="hero-copy">
+        <h1>A church family in Seattle.</h1>
+        <p class="lede">A place to grow in the knowledge of God, for every race, tribe and tongue.</p>
+        <div class="actions"><a class="button" href="?world=door&view=visit">Plan your first visit →</a><a class="button secondary" href="https://www.youtube.com/@TRCSeattle" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></div>
+      </div>
+    </section>
+    <section class="info-band" id="door-gatherings" aria-label="Sunday service details">
+      <div><strong>Sunday service</strong><span>10:30 AM–12:45 PM</span></div>
+      <div><strong>In person · Free parking</strong><span>3317 3rd Ave S, Suite 215, Seattle, WA 98134</span></div>
+      <div><strong>Join online</strong><a href="https://www.youtube.com/@TRCSeattle" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></div>
+    </section>
+    <section class="section home-split">
+      <div>
+        <h2>Know what to expect before you arrive.</h2>
+        <p class="section-intro">We'll welcome you at the door, then gather for praise, worship, and the Word.</p>
+        <ul class="next-list"><li><strong>Park & find us</strong><span>Free parking · Suite 215</span></li><li><strong>Sunday service</strong><span>10:30 AM–12:45 PM</span></li><li><strong>After service</strong><span>Stay for fellowship</span></li></ul>
+        <p style="margin-top:26px"><a class="button" href="?world=door&view=visit">I'm new — start here →</a></p>
+      </div>
+      <img src="img/h4.jpg" alt="Members of the church smiling together">
+    </section>
+    <section class="section" id="door-watch" style="background:#e4e3df">
+      <h2>Stay connected between Sundays.</h2>
+      <p class="section-intro">Watch services and messages from The Rock Center on our YouTube channel.</p>
+      <div class="actions" style="margin-top:24px"><a class="button" href="https://www.youtube.com/@TRCSeattle" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a><a class="button secondary" style="color:#111;background:transparent;box-shadow:inset 0 0 0 1px #444" href="mailto:rccgtherockcenterseattle@gmail.com?subject=Prayer%20request">Email a prayer request</a></div>
+    </section>
+    <section class="section" id="door-give"><h2>Give with a grateful heart.</h2><p class="section-intro">Your generosity supports the life and ministry of our church.</p><ul class="next-list"><li><strong>Zelle</strong><span>rccgtherockcenterseattle@gmail.com</span></li><li><strong>Cash App</strong><a href="https://cash.app/$RCCGTRCSeattle" target="_blank" rel="noopener noreferrer">Open $RCCGTRCSeattle ↗</a></li><li><strong>PayPal</strong><a href="https://www.paypal.com/paypalme/rccgtrcseattle?country.x=US&amp;locale.x=en_US" target="_blank" rel="noopener noreferrer">Open PayPal ↗</a></li></ul></section>
+    </div>
+  </div>
+
+  <div class="visit-view">
+    <section class="visit-hero">
+      <h1>Your first Sunday, made easier.</h1>
+      <p class="lede">Everything you need to plan a visit, with room for a real person to answer your questions.</p>
+      <div class="actions"><a class="button" href="#visit-form">Let us know you're coming</a><a class="button secondary" href="?world=door&view=home">Back to home</a></div>
+    </section>
+    <section class="visit-content">
+      <div>
+        <ul class="questions">
+          <li><h2>When do you meet?</h2><p>Sunday service is from 10:30 AM to 12:45 PM.</p></li>
+          <li><h2>Where do I go?</h2><p>3317 3rd Ave S, Suite 215, Seattle, WA 98134. Free parking is available. <a href="https://www.google.com/maps/search/?api=1&amp;query=3317%203rd%20Ave%20S%2C%20Suite%20215%2C%20Seattle%2C%20WA%2098134" target="_blank" rel="noopener noreferrer">Get directions ↗</a></p></li>
+          <li><h2>What is a Sunday like?</h2><p>We'll welcome you at the door, gather for praise and worship, hear the Word, and fellowship after service.</p></li>
+          <li><h2>Can I watch online?</h2><p>Visit <a href="https://www.youtube.com/@TRCSeattle" target="_blank" rel="noopener noreferrer">our YouTube channel ↗</a> for services and messages.</p></li>
+          <li><h2>What about children?</h2><p>Families are welcome. <a href="mailto:rccgtherockcenterseattle@gmail.com?subject=Visiting%20with%20children">Email us</a> with any questions about visiting with children.</p></li>
+        </ul>
+      </div>
+      <aside class="visit-form" id="visit-form">
+        <h2>Let us know you're coming.</h2>
+        <p>We'd love to welcome you. If you'd like to share your details before Sunday, use our Plan Your Visit form.</p>
+        <a class="button" href="https://docs.google.com/forms/d/e/1FAIpQLSfZ3IQmCikO8iALe-zqxbDOXdyJHmzTjlB9XcqEgp2MS7OFvA/viewform" target="_blank" rel="noopener noreferrer">Open the visit form ↗</a>
+        <p class="fine" style="margin-top:18px">Have a question? <a href="mailto:rccgtherockcenterseattle@gmail.com">Email us</a>.</p>
+      </aside>
+    </section>
+  </div>
+<section class="route-hero" aria-label="Seattle Route direction">
+  <div class="route-copy">
+    <h1>Find your way to The Rock Center.</h1>
+    <p class="lede">A clear route from learning about us to joining a gathering in Seattle.</p>
+    <div class="actions"><a class="button" href="?world=route&view=visit">Plan your first visit →</a><a class="button secondary" href="#route-facts">See gathering details</a></div>
+  </div>
+  <div class="route-map" aria-label="Illustrative three-step arrival journey">
+    <img src="img/h2.jpg" alt="">
+    <div class="route-overlay"></div>
+    <div class="route-line"><div class="stop"><b>Start here</b>Learn what to expect</div><div class="stop"><b>Join us Sunday</b>10:30 AM–12:45 PM</div><div class="stop"><b>Find us</b>Suite 215 · Free parking</div></div>
+  </div>
+</section>
+<section class="route-facts home-view" id="route-facts">
+  <article id="route-gatherings"><h2>Gather in person</h2><p>Sundays, 10:30 AM–12:45 PM</p><p>3317 3rd Ave S, Suite 215<br>Seattle, WA 98134 · Free parking</p><a href="https://www.google.com/maps/search/?api=1&amp;query=3317%203rd%20Ave%20S%2C%20Suite%20215%2C%20Seattle%2C%20WA%2098134" target="_blank" rel="noopener noreferrer">Get directions ↗</a></article>
+  <article><h2>Your first Sunday</h2><p>Meet us at the door, join praise and worship, hear the Word, and stay for fellowship.</p><a class="button" href="?world=route&view=visit">Plan a visit →</a></article>
+  <article id="route-watch"><h2>Watch with us</h2><p>Watch services and messages from The Rock Center on our YouTube channel.</p><a href="https://www.youtube.com/@TRCSeattle" target="_blank" rel="noopener noreferrer">Visit our YouTube channel ↗</a></article>
+  <article><h2>Share a prayer request</h2><p>We'd love to hear from you.</p><a href="mailto:rccgtherockcenterseattle@gmail.com?subject=Prayer%20request">Email us →</a></article>
+  <article id="route-give"><h2>Give with a grateful heart</h2><p>Zelle: rccgtherockcenterseattle@gmail.com</p><p><a href="https://cash.app/$RCCGTRCSeattle" target="_blank" rel="noopener noreferrer">Cash App ↗</a> · <a href="https://www.paypal.com/paypalme/rccgtrcseattle?country.x=US&amp;locale.x=en_US" target="_blank" rel="noopener noreferrer">PayPal ↗</a></p></article>
+  <article><h2>Take the next step</h2><p>We'd love to welcome you to The Rock Center.</p><a class="button" href="?world=route&view=visit">I'm new →</a></article>
+</section>
+</main>
+<nav class="bottom-actions" aria-label="Quick actions"><a href="?world=door&view=visit">Visit</a><a data-section="gatherings" href="?world=door&view=home#door-gatherings">Gatherings</a></nav>
+<footer>RCCG The Rock Center Seattle · <a href="?world=door&view=visit">Plan a visit</a> · <a data-section="give" href="?world=door&view=home#door-give">Giving</a> · <a href="mailto:rccgtherockcenterseattle@gmail.com">Email us</a></footer>
+<script>
+const q=new URLSearchParams(location.search);
+const world=q.get("world")==="route"?"route":"door";
+const view=q.get("view")==="visit"?"visit":"home";
+document.body.dataset.world=world;
+document.body.dataset.view=view;
+document.title=world==="route"?"Seattle Route — RCCG The Rock Center Seattle":"Open Door — RCCG The Rock Center Seattle";
+document.querySelector(".brand img").src="img/logo.svg";
+document.querySelectorAll('a[href^="?world=door"]').forEach(a=>a.href=a.href.replace("world=door",`world=${world}`));
+document.querySelectorAll("[data-section]").forEach(a=>a.href=`?world=${world}&view=home#${world}-${a.dataset.section}`);
+const menu=document.getElementById("main-menu");
+document.getElementById("menu-toggle").addEventListener("click",event=>{
+  const button=event.currentTarget;
+  const expanded=button.getAttribute("aria-expanded")==="true";
+  button.setAttribute("aria-expanded",String(!expanded));
+  menu.classList.toggle("is-open",!expanded);
+});
+</script>
+</body>
+</html>
