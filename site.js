@@ -1,25 +1,49 @@
+const header = document.querySelector(".nav");
 const menuButton = document.querySelector(".burger");
 const menu = document.getElementById("site-nav");
 
-function closeMenu() {
-  menuButton.setAttribute("aria-expanded", "false");
-  menu.classList.remove("is-open");
+if (header) {
+  const markScrolled = () => header.classList.toggle("is-scrolled", window.scrollY > 8);
+  markScrolled();
+  window.addEventListener("scroll", markScrolled, { passive: true });
 }
 
-if (menuButton && menu) {
-  menuButton.addEventListener("click", () => {
-    const expanded = menuButton.getAttribute("aria-expanded") === "true";
-    menuButton.setAttribute("aria-expanded", String(!expanded));
-    menu.classList.toggle("is-open", !expanded);
-  });
+if (header && menuButton && menu) {
+  const backdrop = document.createElement("div");
+  backdrop.className = "nav-backdrop";
+  backdrop.hidden = true;
+  document.body.appendChild(backdrop);
+  let openedAtY = 0;
+
+  const isOpen = () => menuButton.getAttribute("aria-expanded") === "true";
+  const setMenu = open => {
+    menuButton.setAttribute("aria-expanded", String(open));
+    menuButton.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    menu.classList.toggle("is-open", open);
+    header.classList.toggle("menu-open", open);
+    backdrop.hidden = !open;
+    if (open) openedAtY = window.scrollY;
+  };
+
+  menuButton.addEventListener("click", () => setMenu(!isOpen()));
   menu.addEventListener("click", event => {
-    if (event.target.closest("a")) closeMenu();
+    if (event.target.closest("a")) setMenu(false);
+  });
+  document.addEventListener("click", event => {
+    if (isOpen() && !menu.contains(event.target) && !menuButton.contains(event.target)) setMenu(false);
   });
   document.addEventListener("keydown", event => {
-    if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") {
-      closeMenu();
+    if (event.key === "Escape" && isOpen()) {
+      setMenu(false);
       menuButton.focus();
     }
+  });
+  // Small threshold so mobile browser toolbar resizing doesn't close the menu.
+  window.addEventListener("scroll", () => {
+    if (isOpen() && Math.abs(window.scrollY - openedAtY) > 24) setMenu(false);
+  }, { passive: true });
+  window.matchMedia("(min-width: 901px)").addEventListener("change", event => {
+    if (event.matches && isOpen()) setMenu(false);
   });
 }
 
