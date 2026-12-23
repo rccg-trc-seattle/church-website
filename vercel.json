@@ -1,5 +1,6 @@
 {
-  "headers": [
-    { "source": "/(.*)", "headers": [ { "key": "X-Robots-Tag", "value": "noindex, nofollow" } ] }
+  "redirects": [
+    { "source": "/give", "destination": "/#give", "permanent": false },
+    { "source": "/give/", "destination": "/#give", "permanent": false }
   ]
 }
