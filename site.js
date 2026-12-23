@@ -47,15 +47,47 @@ if (header && menuButton && menu) {
   });
 }
 
+const dock = document.querySelector(".dock");
+if (dock) {
+  // Keep the bar out of the way until the service details at the top are readable.
+  const keyDetails = document.querySelector(".hero .facts, .visit-details");
+  const spied = [...dock.querySelectorAll('a[href^="#"]')]
+    .map(link => ({ link, section: document.querySelector(link.getAttribute("href")) }))
+    .filter(item => item.section);
+
+  const updateDock = () => {
+    if (keyDetails) {
+      dock.classList.toggle("is-hidden", keyDetails.getBoundingClientRect().bottom > window.innerHeight - dock.offsetHeight - 10);
+    }
+    const line = window.innerHeight * 0.4;
+    spied.forEach(({ link, section }) => {
+      const box = section.getBoundingClientRect();
+      const current = box.top <= line && box.bottom > line;
+      link.classList.toggle("on", current);
+      if (current) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  };
+  updateDock();
+  window.addEventListener("scroll", updateDock, { passive: true });
+  window.addEventListener("resize", updateDock);
+  window.addEventListener("load", updateDock);
+}
+
 const year = document.getElementById("yr");
 if (year) year.textContent = new Date().getFullYear();
 
 document.querySelectorAll("[data-copy]").forEach(button => {
+  const label = button.textContent;
+  let resetLabel;
   button.addEventListener("click", async () => {
     const status = document.querySelector(".copy-status");
     try {
       await navigator.clipboard.writeText(button.dataset.copy);
       status.textContent = "Zelle email copied.";
+      button.textContent = "Copied ✓";
+      clearTimeout(resetLabel);
+      resetLabel = setTimeout(() => { button.textContent = label; }, 2500);
     } catch (error) {
       console.error("Could not copy giving email:", error);
       status.textContent = "Copy didn't work. Select the Zelle email above and copy it manually.";
@@ -108,10 +140,11 @@ document.querySelectorAll(".calendar-link").forEach(button => {
       "TZOFFSETFROM:-0800", "TZOFFSETTO:-0700", "END:DAYLIGHT",
       "BEGIN:STANDARD", "DTSTART:20071104T020000", "RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU",
       "TZOFFSETFROM:-0700", "TZOFFSETTO:-0800", "END:STANDARD", "END:VTIMEZONE",
-      "BEGIN:VEVENT", `UID:trc-${day}-${stamp}@rccgtrcseattle.org`,
+      "BEGIN:VEVENT", `UID:trc-weekly-${day}-${button.dataset.time}@rccgtrcseattle.org`,
       `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "")}`,
       `DTSTART;TZID=America/Los_Angeles:${stamp}T${button.dataset.time}`,
       ...(button.dataset.end ? [`DTEND;TZID=America/Los_Angeles:${stamp}T${button.dataset.end}`] : []),
+      `RRULE:FREQ=WEEKLY;BYDAY=${["SU", "MO", "TU", "WE", "TH", "FR", "SA"][day]}`,
       `SUMMARY:${escape(button.dataset.name)}`, `LOCATION:${escape(button.dataset.location)}`,
       "END:VEVENT", "END:VCALENDAR"
     ];

@@ -6,6 +6,7 @@
     { "source": "/aboutus(/?)", "destination": "/", "permanent": false },
     { "source": "/history(/?)", "destination": "/", "permanent": false },
     { "source": "/our-history(/?)", "destination": "/", "permanent": false },
-    { "source": "/leadership(/?)", "destination": "/", "permanent": false }
+    { "source": "/leadership(/?)", "destination": "/", "permanent": false },
+    { "source": "/home.html", "destination": "/", "permanent": true }
   ]
 }

@@ -127,7 +127,7 @@ body[data-world="door"] .bottom-actions{display:none}
 </head>
 <body data-world="door" data-view="home">
 <header class="top">
-  <a class="brand" href="?world=door&view=home" aria-label="RCCG The Rock Center Seattle home"><img src="img/logo-w.svg" alt=""> <span class="brand-name">THE ROCK CENTER · SEATTLE</span></a>
+  <a class="brand" href="?world=door&view=home" aria-label="RCCG The Rock Center Seattle home"><img src="img/logo-w-6x.png" alt=""> <span class="brand-name">THE ROCK CENTER · SEATTLE</span></a>
   <nav id="main-menu" aria-label="Main navigation"><a href="?world=door&view=visit">I'm new</a><a data-section="gatherings" href="?world=door&view=home#door-gatherings">Gatherings</a><a data-section="watch" href="?world=door&view=home#door-watch">Messages</a><a data-section="give" href="?world=door&view=home#door-give">Give</a></nav>
   <a class="visit-link" href="?world=door&view=visit">Plan a visit</a>
   <button class="menu" id="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu">Menu ☰</button>
@@ -222,7 +222,7 @@ const view=q.get("view")==="visit"?"visit":"home";
 document.body.dataset.world=world;
 document.body.dataset.view=view;
 document.title=world==="route"?"Seattle Route — RCCG The Rock Center Seattle":"Open Door — RCCG The Rock Center Seattle";
-document.querySelector(".brand img").src="img/logo.svg";
+document.querySelector(".brand img").src="img/logo-6x.png";
 document.querySelectorAll('a[href^="?world=door"]').forEach(a=>a.href=a.href.replace("world=door",`world=${world}`));
 document.querySelectorAll("[data-section]").forEach(a=>a.href=`?world=${world}&view=home#${world}-${a.dataset.section}`);
 const menu=document.getElementById("main-menu");
