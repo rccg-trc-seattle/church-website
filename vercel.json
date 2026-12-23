@@ -1,6 +1,11 @@
 {
   "redirects": [
     { "source": "/give", "destination": "/#give", "permanent": false },
-    { "source": "/give/", "destination": "/#give", "permanent": false }
+    { "source": "/give/", "destination": "/#give", "permanent": false },
+    { "source": "/about(/.*)?", "destination": "/", "permanent": false },
+    { "source": "/aboutus(/?)", "destination": "/", "permanent": false },
+    { "source": "/history(/?)", "destination": "/", "permanent": false },
+    { "source": "/our-history(/?)", "destination": "/", "permanent": false },
+    { "source": "/leadership(/?)", "destination": "/", "permanent": false }
   ]
 }
