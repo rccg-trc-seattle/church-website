@@ -162,7 +162,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
   .nav ul .mobile-give{display:block}
   .journey,.msg,.duo{grid-template-columns:1fr}
   .journey figure{position:relative;aspect-ratio:4/3}
-  .days{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .days{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .day-empty{display:none}
   .day{border-right:0;padding:16px 0}
   .day:first-child{grid-column:1/-1}
