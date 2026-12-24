@@ -23,7 +23,7 @@ h1,h2,h3{font-family:var(--display);line-height:1.02;letter-spacing:-.025em;text
 /* nav */
 .nav{position:absolute;inset:0 0 auto 0;z-index:5;color:#fff}
 .nav .wrap{position:relative;display:flex;align-items:center;gap:36px;height:88px}
-.nav img{height:44px}
+.nav img{height:56px}
 .nav ul{display:flex;gap:28px;list-style:none;padding:0;margin-left:auto;font-weight:500}
 .nav ul a{text-decoration:none;opacity:.9}.nav ul a:hover{opacity:1}
 .nav ul .mobile-give{display:none}
@@ -153,7 +153,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
   .nav{position:fixed;z-index:30;transition:background .2s,box-shadow .2s}
   .nav.is-scrolled,.nav.menu-open{background:rgba(26,11,51,.96);box-shadow:0 10px 24px -14px rgba(0,0,0,.6)}
   .nav .wrap{height:72px}
-  .nav img{height:38px}
+  .nav img{height:48px}
   .nav-backdrop{position:fixed;inset:0;z-index:25;background:rgba(10,4,22,.6)}
   .nav .btn{display:none}.burger{display:grid}
   .nav ul{display:none;position:absolute;top:68px;left:var(--pad);right:var(--pad);margin:0;padding:16px 20px;background:var(--violet-900);border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.3);flex-direction:column;gap:0}
